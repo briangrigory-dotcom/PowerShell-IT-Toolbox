@@ -1,0 +1,64 @@
+
+# Windows 11 Workstation Health Check
+# Author: Griggs
+# Purpose: Collect basic Windows 11 system health information
+
+Write-Host "`n===== WINDOWS 11 HEALTH CHECK =====" -ForegroundColor Cyan
+
+# Operating System Information
+$OS = Get-CimInstance Win32_OperatingSystem
+$Computer = Get-CimInstance Win32_ComputerSystem
+
+Write-Host "`nSYSTEM INFORMATION" -ForegroundColor Yellow
+
+[PSCustomObject]@{
+    ComputerName = $Computer.Name
+    OperatingSystem = $OS.Caption
+    Version = $OS.Version
+    BuildNumber = $OS.BuildNumber
+    LastBoot = $OS.LastBootUpTime
+} | Format-List
+
+# Memory Information
+Write-Host "MEMORY USAGE" -ForegroundColor Yellow
+
+$TotalRAM = [math]::Round($OS.TotalVisibleMemorySize / 1MB, 2)
+$FreeRAM = [math]::Round($OS.FreePhysicalMemory / 1MB, 2)
+
+[PSCustomObject]@{
+    TotalRAM_GB = $TotalRAM
+    UsedRAM_GB = [math]::Round($TotalRAM - $FreeRAM, 2)
+    FreeRAM_GB = $FreeRAM
+} | Format-List
+
+# Disk Space
+Write-Host "DISK SPACE" -ForegroundColor Yellow
+
+Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" |
+Select-Object DeviceID,
+    @{Name="TotalGB";Expression={[math]::Round($_.Size / 1GB, 2)}},
+    @{Name="FreeGB";Expression={[math]::Round($_.FreeSpace / 1GB, 2)}},
+    @{Name="FreePercent";Expression={
+        [math]::Round(($_.FreeSpace / $_.Size) * 100, 2)
+    }} |
+Format-Table -AutoSize
+
+# Windows Defender Status
+Write-Host "`nWINDOWS DEFENDER STATUS" -ForegroundColor Yellow
+
+Get-MpComputerStatus |
+Select-Object AntivirusEnabled,
+    RealTimeProtectionEnabled,
+    AntivirusSignatureLastUpdated |
+Format-List
+
+# Network Information
+Write-Host "NETWORK INFORMATION" -ForegroundColor Yellow
+
+Get-NetIPConfiguration |
+Select-Object InterfaceAlias,
+    IPv4Address,
+    IPv4DefaultGateway |
+Format-Table -AutoSize
+
+Write-Host "`n===== HEALTH CHECK COMPLETE =====" -ForegroundColor Green
