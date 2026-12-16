@@ -1,0 +1,19 @@
+# Connect to AWS using your configured credentials
+# Requires AWS Tools for PowerShell
+
+Import-Module AWS.Tools.EC2
+
+# Get all EC2 instances
+$Instances = Get-EC2Instance
+
+# Display useful information
+$Instances.Instances | Select-Object `
+    @{Name="Name";Expression={
+        ($_.Tags | Where-Object Key -eq "Name").Value
+    }},
+    InstanceId,
+    InstanceType,
+    State,
+    PrivateIpAddress,
+    PublicIpAddress |
+    Format-Table -AutoSize
