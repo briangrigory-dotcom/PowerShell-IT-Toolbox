@@ -1,1 +1,50 @@
 
+#!/bin/bash
+
+# Ubuntu System Health Check
+# Author: Griggs
+# Purpose: Collect basic Linux system health information
+
+echo "=================================="
+echo "       UBUNTU HEALTH CHECK"
+echo "=================================="
+
+# Host Information
+echo -e "\n--- SYSTEM INFORMATION ---"
+hostname
+lsb_release -ds
+uptime
+
+# CPU Information
+echo -e "\n--- CPU INFORMATION ---"
+nproc
+lscpu | grep "Model name"
+
+# Memory Usage
+echo -e "\n--- MEMORY USAGE ---"
+free -h
+
+# Disk Space
+echo -e "\n--- DISK SPACE ---"
+df -h
+
+# Top 5 Processes by CPU
+echo -e "\n--- TOP 5 CPU PROCESSES ---"
+ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -6
+
+# Failed Services
+echo -e "\n--- FAILED SERVICES ---"
+systemctl --failed --no-pager
+
+# Network Information
+echo -e "\n--- NETWORK INFORMATION ---"
+ip -brief address
+
+# Pending Updates
+echo -e "\n--- PENDING UPDATES ---"
+apt list --upgradable 2>/dev/null
+
+echo -e "\n=================================="
+echo "       HEALTH CHECK COMPLETE"
+echo "=================================="
+
