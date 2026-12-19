@@ -1,0 +1,1 @@
+﻿Get-ChildItem -Filter "HUM" -Directory -Recurse

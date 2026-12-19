@@ -1,0 +1,2 @@
+﻿# Where the Source:E was the USB I used to do Win10 installation (E: should be whatever your drive letter is with the windows 10 ISO)
+DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /Source:E:\sources\sxs

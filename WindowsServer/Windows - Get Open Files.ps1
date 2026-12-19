@@ -1,0 +1,1 @@
+﻿openfiles /Query /S FSCA1 /FO CSV /V | ConvertFrom-Csv | Out-GridView
