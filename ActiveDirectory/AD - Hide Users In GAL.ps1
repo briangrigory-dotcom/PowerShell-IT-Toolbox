@@ -1,0 +1,10 @@
+﻿Set-ADUser -Identity "LWILLIS" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "KORZIKH" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "ASUN" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "KLINGA" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "BPIRO" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "JMARI" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "MGILLILAND" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "SLAU" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "dzurawski" -Replace @{msExchHideFromAddressLists=$True}
+Set-ADUser -Identity "pgulvadi" -Replace @{msExchHideFromAddressLists=$True}

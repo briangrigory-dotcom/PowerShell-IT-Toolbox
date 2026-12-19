@@ -1,0 +1,1 @@
+﻿Search-ADAccount -PasswordNeverExpires | Select-Object name, LastLogonDate

@@ -1,0 +1,1 @@
+﻿Get-ADUser -Identity tramani -Properties memberof | Select-Object -ExpandProperty memberof |  Add-ADGroupMember -Members mlee

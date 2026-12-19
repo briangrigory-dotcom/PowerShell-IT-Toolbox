@@ -1,0 +1,1 @@
+﻿Get-ADComputer -SearchBase 'OU=Brea,OU=NCHMS_WORKSTATIONS,DC=Headquarters,DC=NewCenturyHealth,DC=com' -Filter '*' | select Name | Sort-Object -Descending

@@ -1,0 +1,1 @@
+﻿Get-ADUser username | Move-ADObject -TargetPath 'OU=NCHMS_DISABLED_USERS,DC=Headquarters,DC=NewCenturyHealth,DC=com'

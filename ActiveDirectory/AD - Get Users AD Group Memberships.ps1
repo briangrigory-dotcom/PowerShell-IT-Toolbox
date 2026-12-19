@@ -1,0 +1,1 @@
+﻿Get-ADPrincipalGroupMembership -Identity #sqlitsvc | select -ExpandProperty name

@@ -1,0 +1,9 @@
+﻿Get-ADUser kliss | Set-ADUser -Manager PFRETWELL
+Get-ADUser anicolas | Set-ADUser -Manager PFRETWELL
+Get-ADUser ccastillo | Set-ADUser -Manager PFRETWELL
+Get-ADUser dvatan | Set-ADUser -Manager PFRETWELL
+Get-ADUser eruvalcaba | Set-ADUser -Manager PFRETWELL
+Get-ADUser kmcintyre | Set-ADUser -Manager PFRETWELL
+Get-ADUser lvo | Set-ADUser -Manager PFRETWELL
+Get-ADUser spham | Set-ADUser -Manager PFRETWELL
+Get-ADUser ttesfaye | Set-ADUser -Manager PFRETWELL

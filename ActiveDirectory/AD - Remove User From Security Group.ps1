@@ -1,0 +1,1 @@
+﻿Remove-ADGroupMember "UM Department" -Members LCERVANTES

@@ -1,0 +1,23 @@
+﻿#Get-Printer | Format-List Name
+
+Remove-Printer -Name "\\PRNTSRVCA1\Follow Me Print"
+Remove-Printer -Name "\\PRNTSRVCA1\Authorizations"
+Remove-Printer -Name "\\PRNTSRVCA1\ClaimsQA Cube - HP4050"
+Remove-Printer -Name "\\PRNTSRVCA1\Clinical - HP LaserJet P4515 PCL6"
+Remove-Printer -Name "\\PRNTSRVCA1\CPO"
+Remove-Printer -Name "\\PRNTSRVCA1\Evolent"
+Remove-Printer -Name "\\PRNTSRVCA1\Finance - HP P4015n"
+Remove-Printer -Name "\\PRNTSRVCA1\HP Color LaserJet CP5220 FINANCE DEPT"
+Remove-Printer -Name "\\PRNTSRVCA1\CPO"
+Remove-Printer -Name "\\PRNTSRVCA1\HP LaserJet 4250 - REFERRALS"
+Remove-Printer -Name "\\PRNTSRVCA1\HP LaserJet M601 PCL6"
+Remove-Printer -Name "\\PRNTSRVCA1\HP LaserJet P4015 - Paige's Office"
+Remove-Printer -Name "\\PRNTSRVCA1\HP LaserJet P4015N - CFO OFFICE"
+Remove-Printer -Name "\\PRNTSRVCA1\HP LaserJet P4515 - CLAIMS"
+Remove-Printer -Name "\\PRNTSRVCA1\HP M501dn - FINANCE"
+Remove-Printer -Name "\\PRNTSRVCA1\HR Color LaserJet"
+Remove-Printer -Name "\\PRNTSRVCA1\MAC1 HP Laserjet  4240"
+Remove-Printer -Name "\\PRNTSRVCA1\MAC2 HP Laserjet  4240"
+Remove-Printer -Name "\\PRNTSRVCA1\Recruitment"
+
+Add-Printer -ConnectionName "\\PRNTSRVCA\Follow_Me"

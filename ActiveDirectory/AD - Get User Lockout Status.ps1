@@ -1,0 +1,1 @@
+﻿Search-ADAccount -lockedout | Select-Object Name, SamAccountName | Out-GridView

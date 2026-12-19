@@ -1,0 +1,1 @@
+﻿Get-ADObject -Filter 'objectClass -eq "contact"' -Properties *|select name,@{e={"$($_.mail)"};l="Email Address"} | Export-Csv C:\Temp\NCH_Contacts.csv

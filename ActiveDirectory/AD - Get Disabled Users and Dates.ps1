@@ -1,0 +1,1 @@
+﻿Get-ADUser -Filter {enabled -eq "false" -and objectclass -eq "user"} -properties modified | sort-object modified

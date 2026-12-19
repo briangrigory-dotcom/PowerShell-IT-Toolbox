@@ -1,0 +1,1 @@
+﻿get-WmiObject -class Win32_Share -computer fsca1

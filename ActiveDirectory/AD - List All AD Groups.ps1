@@ -1,0 +1,1 @@
+﻿Get-ADGroup -Filter * -SearchBase "OU=NCHMS_DISTRIBUTION_GROUPS,DC=Headquarters,DC=NewCenturyHealth,DC=com" | Sort | Format-Wide

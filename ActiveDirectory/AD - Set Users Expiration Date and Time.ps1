@@ -1,0 +1,1 @@
+﻿Set-ADAccountExpiration -Identity JCOPELAND -DateTime 'August 26, 2022 5:00PM'
